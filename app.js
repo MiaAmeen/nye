@@ -109,7 +109,11 @@ async function playBackup() {
 const list = S.playlist.match(/[?&]list=([\w-]+)/)?.[1];
 const ids = [...S.playlist.matchAll(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/g)].map(m => m[1]);
 const single = !list && ids.length === 1;
-let player, patience, skip, failures = 0;
+let player, patience, skip, failures = 0, tryingSound = false;
+
+// iPhones and iPads only obey taps on the YouTube player itself, so nothing may cover it there.
+const touch = matchMedia('(pointer: coarse)').matches;
+$('shield').hidden = touch;
 
 // Switch to the backup if YouTube is not playing after this many seconds.
 function giveUpAfter(seconds) {
@@ -120,7 +124,7 @@ function startYouTube() {
   if (!list && !ids.length) return playBackup();
   failures = 0;
   giveUpAfter(15);
-  if (player?.loadPlaylist) return loadVideos();
+  if (player?.playVideo) return playYouTube();
   if (window.YT?.Player) return makePlayer();
   window.onYouTubeIframeAPIReady = makePlayer;
   const s = document.createElement('script');
@@ -128,26 +132,41 @@ function startYouTube() {
   s.onerror = () => { s.remove(); playBackup(); };
   document.head.append(s);
 }
-function loadVideos() {
+function playYouTube() {
   if (usingBackup) return;
-  if (sound) player.unMute(); else player.mute();
-  player.loadPlaylist(list ? { listType: 'playlist', list } : ids);
-  player.setLoop(true);
+  if (sound && !touch) player.unMute(); else player.mute();
+  player.playVideo();
+}
+function tryYouTubeSound() {
+  if (tryingSound) return;
+  tryingSound = true;
+  player.unMute(); player.playVideo();
+  setTimeout(() => {                                   // sound refused: play without it
+    tryingSound = false;
+    if (usingBackup || [YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING].includes(player.getPlayerState())) return;
+    player.mute(); player.playVideo();
+  }, 2000);
 }
 function makePlayer() {
   if (player) return;
   player = new YT.Player('player', {
     width: '100%', height: '100%',
-    playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
+    // Naming the video here, not after loading, lets it start by itself on iPhones.
+    ...(list ? {} : { videoId: ids[0] }),
+    playerVars: { ...(list ? { listType: 'playlist', list } : { playlist: single ? ids[0] : ids.slice(1).join(',') }), loop: 1,
+      autoplay: 1, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
     events: {
-      onReady: loadVideos,
+      onReady: playYouTube,
       onStateChange: e => {
         const { PLAYING, PAUSED, BUFFERING, ENDED } = YT.PlayerState;
         if (usingBackup) { if (e.data === PLAYING) player.pauseVideo(); return; }
         if (e.data === PLAYING) { failures = 0; clearTimeout(patience); return; }
         giveUpAfter(e.data === BUFFERING ? 20 : 60);   // 60 leaves room for an advert
         if (e.data === ENDED && single) player.playVideo();   // start it again
-        if (e.data === PAUSED) setTimeout(() => { if (!usingBackup) player.playVideo(); }, 1000);
+        if (e.data === PAUSED && !tryingSound && document.visibilityState === 'visible') {
+          if (touch) tryYouTubeSound();                // a tap on the player pauses it: carry on, with sound
+          else setTimeout(() => { if (!usingBackup) player.playVideo(); }, 1000);
+        }
       },
       onError: e => {
         if (usingBackup) return;
@@ -169,21 +188,18 @@ function wakeUp() {
   document.documentElement.requestFullscreen?.()?.catch?.(() => {});
   keepAwake();
   if (usingBackup) return playFilm().catch(() => {});
-  if (!player?.unMute) return;
-  player.unMute(); player.playVideo();
-  setTimeout(() => {                                   // sound refused: play without it
-    if (usingBackup || [YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING].includes(player.getPlayerState())) return;
-    player.mute(); player.playVideo();
-  }, 2000);
+  if (player?.unMute) tryYouTubeSound();
 }
-addEventListener('click', wakeUp);
+// Attached to the layers themselves: iPhones can ignore taps handled further up the page.
+film.addEventListener('click', wakeUp);
+$('shield').addEventListener('click', wakeUp);
 addEventListener('keydown', wakeUp);
 
 async function keepAwake() { try { await navigator.wakeLock?.request('screen'); } catch {} }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   keepAwake();
-  if (usingBackup) film.play().catch(() => {});
+  if (usingBackup) film.play().catch(() => {}); else player?.playVideo?.();
 });
 
 /* ================= GO ================= */
