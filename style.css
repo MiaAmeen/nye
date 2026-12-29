@@ -33,7 +33,7 @@ body.new-year #clock{color:var(--midnight)}
 #giant span{position:absolute;top:50%;left:50%;font-family:var(--font),sans-serif;font-weight:600;line-height:1;white-space:nowrap;
   font-size:min(92vw/var(--giant-width),88vh/var(--giant-height));
   font-size:min(92cqw/var(--giant-width),88cqh/var(--giant-height));
-  transform:translate(-50%,calc(-50% + var(--giant-nudge)))}
+  translate:-50% calc(-50% + var(--giant-nudge));transform-origin:50% calc(50% - var(--giant-nudge))}
 
 /* ---------- flashing message ---------- */
 :root{--red:#ff2222}

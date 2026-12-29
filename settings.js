@@ -4,7 +4,7 @@
 window.SETTINGS = {
   // YouTube playlist or video link (public or unlisted). A single video repeats.
   playlist: "https://youtu.be/1BwDECuA0zs?is=cGLbBL1rs74-O2fD",
-  backupVideo: "backup.mov",          // backup video file (.mov or .mp4), uploaded next to this one
+  backupVideo: "backup.mp4",          // backup video file (.mov or .mp4), uploaded next to this one
 
   midnightText: "Happy New Year !!! 😱🫪🥳", // replaces the countdown at midnight
   midnightColor: "#ffffff",           // color of that text

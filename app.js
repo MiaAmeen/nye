@@ -15,7 +15,18 @@ const S = {
 
 // Runs once a second for the last minute: 60, 59, 58 ... 1.
 // While it runs, <body> also has the class "final-minute", for use in style.css.
-function onFinalMinute(secondsLeft) {}
+function onFinalMinute(secondsLeft) {
+  if (secondsLeft <= 10) heartbeat(secondsLeft);
+}
+
+// The giant number slams in oversized and settles, a little harder each second.
+function heartbeat(secondsLeft) {
+  const start = 1.25 + (10 - secondsLeft) * 0.09;      // 1.25 times normal size at 10, about 2 times at 1
+  giant.firstChild.animate(
+    { scale: [start, 0.93, 1.04, 1], offset: [0, 0.5, 0.75, 1] },
+    { duration: 600, easing: 'ease-out' }
+  );
+}
 
 // Runs at midnight. After that, <body> has the class "new-year".
 function onMidnight() {
