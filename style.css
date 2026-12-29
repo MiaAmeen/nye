@@ -8,53 +8,18 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;color:#fff;background:var(--background);color-scheme:dark;
-  font:18px/1.4 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--background);color-scheme:dark;cursor:none;
+  -webkit-text-size-adjust:100%}
 
 /* ---------- videos ---------- */
 #youtube,#youtube iframe,#backup,#shield{position:fixed;inset:0;width:100%;height:100%;border:0}
 #backup{object-fit:contain;background:var(--background)}
-body.idle{cursor:none}
-body.awake #shield{pointer-events:none}      /* lets you tap the video, e.g. "Skip ad" */
 
 /* ---------- clock ---------- */
-#clock{position:fixed;transform:translate(-50%,-50%);width:max-content;text-align:center;pointer-events:none;
-  font-family:var(--font),sans-serif;font-weight:600;color:var(--clock);
-  --size:calc(min(19vw,32vh)*var(--scale));
+#clock{position:fixed;transform:translate(-50%,-50%);width:max-content;white-space:nowrap;pointer-events:none;
+  font-family:var(--font),sans-serif;font-weight:600;line-height:1;color:var(--clock);
+  font-size:calc(min(7vw,24vh)*var(--scale));
   text-shadow:0 0 3px #000,0 0 6px #000,0 2px 18px rgba(0,0,0,.9),0 0 50px rgba(0,0,0,.65)}
-#digits{font-size:var(--size);line-height:.95;white-space:nowrap}
-#digits b{display:inline-block;width:var(--cell);font-weight:inherit}   /* fixed width: digits never jiggle */
-#digits i{display:inline-block;width:calc(var(--cell)*.52);font-style:normal;transform:translateY(-.06em)}
-#label{font-size:calc(var(--size)*.2);line-height:1.2}
-body.editing #clock{pointer-events:auto;cursor:move;touch-action:none;-webkit-user-select:none;user-select:none;
-  outline:2px dashed #fff;outline-offset:8px}
-
-/* ---------- start screen ---------- */
-#setup{position:fixed;inset:0;background:var(--background);display:grid;align-content:safe center;justify-content:center;overflow:auto;padding:24px}
-#setup form{width:min(640px,calc(100vw - 48px))}
-h1{font:600 48px/1.05 bold,sans-serif;margin:0 0 6px}
-p{margin:0 0 24px;opacity:.85}
-label,.label{display:block;margin-bottom:6px;font-weight:600}
-#links{height:84px;margin-bottom:20px}
-#error{color:#ffb3ab;min-height:1.4em;margin:12px 0}
-#backup-status{margin-right:6px}
-
-/* ---------- buttons and fields ---------- */
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button{font:600 17px/1.2 system-ui,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:6px;cursor:pointer;color:#fff;background:#4a2f60}
-button.go{background:#ff5a4e;color:#1b0705}
-textarea,input[type=text],select{width:100%;padding:10px 12px;font:17px/1.4 system-ui,sans-serif;color:#fff;background:#2a1838;border:2px solid #7b5c93;border-radius:6px}
-input[type=range]{width:100%;accent-color:#ff5a4e;height:32px}
-input[type=color]{width:100%;height:40px;padding:2px;background:#2a1838;border:2px solid #7b5c93;border-radius:6px}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
-
-/* ---------- controls and messages ---------- */
-#bar{position:fixed;top:20px;right:20px;opacity:0;pointer-events:none;transition:opacity .2s}
-body.awake #bar{opacity:1;pointer-events:auto}
-#note{position:fixed;top:20px;left:20px;max-width:min(420px,60vw);background:#160b1f;padding:10px 16px;border-radius:6px}
-#editor{position:fixed;top:0;right:0;bottom:0;width:300px;overflow:auto;padding:20px;background:#160b1f}
-#editor p{margin-bottom:14px}
-#editor label{margin-bottom:12px;font-size:15px}
-#editor button.go{width:100%;margin-top:6px}
-#copied{font-size:15px;margin:8px 0 12px}
-#output{height:120px;font-size:12px;margin-bottom:12px}
+#digits b{display:inline-block;width:var(--cell);text-align:center;font-weight:inherit}   /* fixed width: digits never jiggle */
+#digits i{display:inline-block;width:calc(var(--cell)*.52);text-align:center;font-style:normal;transform:translateY(-.06em)}
+#label{margin-left:.3em}
