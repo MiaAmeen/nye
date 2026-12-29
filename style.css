@@ -8,7 +8,7 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--background);color-scheme:dark;cursor:none;
+html,body{margin:0;height:100%;overflow:hidden;background:var(--background);color-scheme:dark;
   -webkit-text-size-adjust:100%}
 
 /* ---------- videos ---------- */
@@ -23,3 +23,22 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--background);colo
 #digits b{display:inline-block;width:var(--cell);text-align:center;font-weight:inherit}   /* fixed width: digits never jiggle */
 #digits i{display:inline-block;width:calc(var(--cell)*.52);text-align:center;font-style:normal;transform:translateY(-.06em)}
 #label{margin-left:.3em}
+body.red #clock{color:var(--red)}
+body.new-year #clock{color:var(--midnight)}
+
+
+/* ---------- giant number for the last seconds ---------- */
+#giant{position:fixed;inset:0;overflow:hidden;pointer-events:none;
+  container-type:size;background:var(--background);color:var(--clock)}
+#giant span{position:absolute;top:50%;left:50%;font-family:var(--font),sans-serif;font-weight:600;line-height:1;white-space:nowrap;
+  font-size:min(92vw/var(--giant-width),88vh/var(--giant-height));
+  font-size:min(92cqw/var(--giant-width),88cqh/var(--giant-height));
+  transform:translate(-50%,calc(-50% + var(--giant-nudge)))}
+
+/* ---------- flashing message ---------- */
+:root{--red:#ff2222}
+#alert{position:fixed;top:calc(4vh + env(safe-area-inset-top));left:3vw;right:3vw;text-align:center;pointer-events:none;
+  font:600 min(9vw,16vh)/1.05 var(--font),sans-serif;color:var(--red);
+  text-shadow:0 0 3px #000,0 0 6px #000,0 2px 18px rgba(0,0,0,.9),0 0 50px rgba(0,0,0,.65);
+  animation:flash var(--flash) steps(1) infinite}
+@keyframes flash{0%{opacity:1}60%{opacity:0}}

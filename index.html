@@ -7,7 +7,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>New Year countdown</title>
-<link rel="stylesheet" href="style.css">
+<script>
+// The time on the end makes sure freshly edited files are used, not old saved copies.
+const fresh = '?' + Date.now();
+document.write('<link rel="stylesheet" href="style.css' + fresh + '">');
+</script>
 </head>
 <body>
 
@@ -16,10 +20,12 @@
 <video id="backup" playsinline loop muted x-webkit-airplay="deny" disableremoteplayback hidden></video>
 <div id="shield"></div>
 
-<!-- The clock, on top -->
+<!-- The flashing message and the clock, on top. The words are in settings.js -->
+<div id="alert" role="alert" hidden></div>
 <div id="clock"><span id="digits" role="timer"></span><span id="label"></span></div>
 
-<script src="settings.js"></script>
-<script src="app.js"></script>
+<script>
+document.write('<script src="settings.js' + fresh + '"><\/script><script src="app.js' + fresh + '"><\/script>');
+</script>
 </body>
 </html>
