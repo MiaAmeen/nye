@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- YouTube refuses to play unless it can see which site is embedding it. Keep this line. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>New Year countdown</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- The videos, at the back -->
+<div id="youtube"><div id="player"></div></div>
+<video id="backup" playsinline loop preload="auto" x-webkit-airplay="deny" disableremoteplayback hidden></video>
+<div id="shield"></div>
+
+<!-- The clock, on top -->
+<div id="clock" hidden>
+  <div id="label"></div>
+  <div id="digits" role="timer"></div>
+</div>
+
+<!-- Buttons that appear when you tap or move the mouse -->
+<div id="note" role="status" hidden></div>
+<div id="bar" class="row" hidden>
+  <button id="next">Next video</button>
+  <button id="mute">Mute</button>
+  <button id="swap">Play backup</button>
+  <button id="edit">Edit look</button>
+  <button id="home">Start screen</button>
+</div>
+
+<!-- The start screen -->
+<div id="setup">
+  <form id="form">
+    <h1>New Year countdown</h1>
+    <p id="when"></p>
+
+    <label for="links">YouTube playlist link, or video links one per line</label>
+    <textarea id="links" spellcheck="false" autocapitalize="off" placeholder="https://www.youtube.com/playlist?list=..."></textarea>
+
+    <div class="label">Backup video</div>
+    <div class="row">
+      <span id="backup-status">Checking…</span>
+      <button type="button" id="pick">Choose from this device</button>
+      <button type="button" id="unpick" hidden>Remove</button>
+    </div>
+    <input type="file" id="file" accept="video/*" hidden>
+
+    <div id="error" role="alert"></div>
+    <div class="row">
+      <button class="go" type="submit">Start</button>
+      <button type="button" id="rehearse">Rehearse last 90 seconds</button>
+      <button type="button" id="edit-start">Edit look</button>
+    </div>
+  </form>
+</div>
+
+<!-- The visual editor -->
+<aside id="editor" hidden aria-label="Edit look">
+  <p>Drag the clock to move it.</p>
+  <label>Text above the clock <input data-key="labelText" type="text"></label>
+  <label>Text at midnight <input data-key="midnightText" type="text"></label>
+  <label>Font
+    <select data-key="font">
+      <option value="bold">Bold</option><option value="deco">Art deco</option>
+      <option value="round">Round</option><option value="elegant">Elegant</option>
+    </select>
+  </label>
+  <label>Clock size <input data-key="clockSize" type="range" min="0.3" max="1.6" step="0.05"></label>
+  <label>Clock color <input data-key="clockColor" type="color"></label>
+  <label>Background color <input data-key="backgroundColor" type="color"></label>
+  <button class="go" id="copy">Copy settings</button>
+  <div id="copied" role="status"></div>
+  <textarea id="output" readonly hidden aria-label="Settings to copy"></textarea>
+  <div class="row"><button id="reset">Undo all</button><button id="done">Done</button></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
